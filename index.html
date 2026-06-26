@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join ARTi — 机构级 AI 投研平台</title>
+  <meta name="description" content="ARTi 正在寻找对 AI × 金融有热情的伙伴，一起打造下一代投研基础设施。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #1a1a24;
+      --border: rgba(255,255,255,0.08);
+      --accent: #7c6ef8;
+      --accent2: #a78bfa;
+      --text: #f0f0f8;
+      --muted: rgba(240,240,248,0.55);
+      --gold: #f0c060;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans SC', sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 40px;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 700; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff 0%, var(--accent2) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      font-size: 14px; color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(124,110,248,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 100px;
+      border: 1px solid rgba(124,110,248,0.4);
+      background: rgba(124,110,248,0.1);
+      font-size: 13px; color: var(--accent2); margin-bottom: 28px;
+    }
+    .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    h1 {
+      font-size: clamp(42px, 7vw, 82px);
+      font-weight: 700; letter-spacing: -0.04em; line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    h1 .grad {
+      background: linear-gradient(135deg, var(--accent2) 0%, #e879f9 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--muted); max-width: 600px; margin: 0 auto 40px;
+    }
+    .hero-en {
+      font-size: 15px; color: rgba(240,240,248,0.35);
+      max-width: 560px; margin: 0 auto 48px; font-style: italic;
+    }
+    .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 32px; border-radius: 8px;
+      font-size: 15px; font-weight: 600; text-decoration: none;
+      transition: all 0.2s; cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 0 24px rgba(124,110,248,0.35);
+    }
+    .btn-primary:hover { background: var(--accent2); box-shadow: 0 0 32px rgba(124,110,248,0.5); transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent2); transform: translateY(-1px); }
+
+    /* SECTIONS */
+    section { padding: 80px 24px; max-width: 1000px; margin: 0 auto; }
+    .section-label {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--accent2); margin-bottom: 16px;
+    }
+    h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px;
+    }
+    .sub { color: var(--muted); font-size: 16px; margin-bottom: 48px; max-width: 540px; }
+
+    /* PRODUCT FEATURES */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feature-card:hover { border-color: rgba(124,110,248,0.4); transform: translateY(-2px); }
+    .feature-icon { font-size: 28px; margin-bottom: 14px; }
+    .feature-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .feature-en { font-size: 12px; color: rgba(240,240,248,0.3); margin-top: 6px; font-style: italic; }
+
+    /* DIVIDER */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 0; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+    }
+    .faq-q {
+      font-size: 16px; font-weight: 600; margin-bottom: 10px;
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .faq-q .tag {
+      font-size: 11px; font-weight: 600; padding: 2px 8px;
+      border-radius: 4px; background: rgba(124,110,248,0.2);
+      color: var(--accent2); white-space: nowrap; margin-top: 3px; flex-shrink: 0;
+    }
+    .faq-a { font-size: 15px; color: var(--muted); line-height: 1.7; }
+    .faq-a-en { font-size: 13px; color: rgba(240,240,248,0.3); margin-top: 6px; font-style: italic; }
+
+    /* INTERVIEW */
+    .interview-steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin-bottom: 48px;
+    }
+    .step {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px; position: relative;
+    }
+    .step-num {
+      font-size: 13px; font-weight: 700; color: var(--accent);
+      margin-bottom: 10px; font-family: monospace;
+    }
+    .step h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .step p { font-size: 13px; color: var(--muted); }
+
+    /* WHAT WE LOOK FOR */
+    .traits { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
+    .trait {
+      padding: 10px 20px; border-radius: 100px;
+      border: 1px solid var(--border); font-size: 14px; color: var(--muted);
+      background: var(--bg2);
+    }
+    .trait.hi { border-color: rgba(124,110,248,0.4); color: var(--accent2); background: rgba(124,110,248,0.1); }
+
+    /* CTA */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(124,110,248,0.12) 0%, rgba(232,121,249,0.08) 100%);
+      border: 1px solid rgba(124,110,248,0.25);
+      border-radius: 20px; padding: 60px 40px; text-align: center;
+      margin: 0 24px 80px;
+    }
+    .cta-box h2 { margin-bottom: 16px; }
+    .cta-box p { color: var(--muted); margin-bottom: 32px; font-size: 16px; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px; color: rgba(240,240,248,0.25);
+    }
+
+    /* LANG TOGGLE */
+    .lang-note {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--muted);
+      background: var(--bg3); padding: 4px 12px; border-radius: 6px;
+      margin-bottom: 40px; border: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      section { padding: 60px 20px; }
+      .cta-box { padding: 40px 24px; margin: 0 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">ARTi</a>
+  <div class="nav-links">
+    <a href="#product">产品</a>
+    <a href="#faq">FAQ</a>
+    <a href="#interview">面试流程</a>
+    <a href="https://www.artifin.ai" target="_blank">官网 ↗</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">
+    <span></span> We're Hiring · 正在招募
+  </div>
+  <h1>
+    让每个人都拥有<br/>
+    <span class="grad">机构级投研能力</span>
+  </h1>
+  <p class="hero-sub">
+    ARTi 正在打造下一代 AI 金融投研基础设施<br/>
+    我们在找的不只是队友，而是一起定义这个赛道的人
+  </p>
+  <p class="hero-en">
+    ARTi is building institutional-grade AI research for everyone.<br/>
+    We're looking for people who want to define the category, not just fill a role.
+  </p>
+  <div class="btn-group">
+    <a class="btn btn-primary" href="mailto:hi@artifin.ai">发送简历 / Apply Now</a>
+    <a class="btn btn-secondary" href="https://www.artifin.ai" target="_blank">了解产品 / Learn More</a>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<!-- PRODUCT -->
+<section id="product">
+  <div class="section-label">Product · 产品介绍</div>
+  <h2>我们在做什么</h2>
+  <p class="sub">把原本只有机构才具备的研究能力，交给每一个认真做投资决策的人。<br/><em style="font-size:14px;color:rgba(240,240,248,0.3)">Bringing institutional research capabilities to every serious investor.</em></p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>深度投研分析</h3>
+      <p>AI 自动生成个股、板块、宏观研究报告，覆盖财务分析、估值模型、行业横向比较，节省 80% 的基础研究时间。</p>
+      <p class="feature-en">AI-generated research reports covering financials, valuation, and sector analysis — saving 80% of baseline research time.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔮</div>
+      <h3>预测市场 ARTi Poly</h3>
+      <p>基于 Polymarket / Kalshi 的事件预测功能，用真实市场共识量化宏观事件概率，将定性判断转化为可交易信号。</p>
+      <p class="feature-en">Event forecasting powered by Polymarket & Kalshi, turning qualitative macro views into tradeable probability signals.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>实时市场情报</h3>
+      <p>早晚报自动推送，覆盖资金流向、北向数据、板块轮动、龙虎榜等核心信号，让你永远不错过关键信息。</p>
+      <p class="feature-en">Automated morning/evening briefs: capital flows, northbound data, sector rotation, and key market signals delivered daily.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🧠</div>
+      <h3>多模型 AI 引擎</h3>
+      <p>支持 OpenAI / Anthropic 双引擎灵活切换，针对金融推理场景深度优化，后端架构高度可扩展。</p>
+      <p class="feature-en">Flexible dual-LLM infrastructure (OpenAI + Anthropic), deeply optimized for financial reasoning with a highly extensible backend.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>Credits 激励体系</h3>
+      <p>完整的虚拟经济系统，通过签到、预测、分享积累 Credits，打造有温度的投研社区。</p>
+      <p class="feature-en">A full virtual economy with Credits earned via check-ins, predictions, and sharing — building an engaged research community.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌐</div>
+      <h3>全球市场覆盖</h3>
+      <p>A 股、港股、美股三市联动，同时覆盖宏观经济数据，为跨市场资产配置提供完整视角。</p>
+      <p class="feature-en">Covers A-shares, HK, and US markets with macro data integration — a complete lens for cross-market asset allocation.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-label">FAQ · 常见问题</div>
+  <h2>候选人最想知道的</h2>
+  <p class="sub">直接回答，不绕弯子。</p>
+
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <div class="faq-q"><span class="tag">公司</span>ARTi 现在处于什么阶段？</div>
+      <div class="faq-a">我们是早期创业团队，产品已上线并有真实用户，正在快速迭代核心功能。这个阶段意味着你的每行代码、每个决策都会直接影响产品方向——如果你想要这种感觉，你来对地方了。</div>
+      <div class="faq-a-en">We're an early-stage team with a live product and real users, iterating fast on core features. Your work directly shapes the product — if that's what you're looking for, you're in the right place.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q"><span class="tag">公司</span>团队规模和背景？</div>
+      <div class="faq-a">小而精的团队，成员来自顶尖高校和互联网/金融行业，深度结合 AI 工程与金融领域知识。我们相信小团队能打出大产品。</div>
+      <div class="faq-a-en">A lean, high-caliber team with backgrounds from top universities and the finance/tech industry. We believe small teams build the biggest products.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q"><span class="tag">工作</span>工作方式是怎样的？</div>
+      <div class="faq-a">异步优先，结果导向。我们不 track 工时，只关注你做了什么、做出了什么影响。有问题直接说，有想法直接提，团队够扁平，决策够快。</div>
+      <div class="faq-a-en">Async-first, results-oriented. We don't track hours — we care about impact. The team is flat, decisions move fast, and good ideas win regardless of seniority.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q"><span class="tag">技术</span>技术栈是什么？</div>
+      <div class="faq-a">前端 Next.js + TypeScript，后端 Python（FastAPI）+ Node.js，数据库 Supabase（PostgreSQL），AI 层对接 OpenAI / Anthropic API，部署 Vercel + 云服务。具体岗位会有不同侧重。</div>
+      <div class="faq-a-en">Frontend: Next.js + TypeScript. Backend: Python (FastAPI) + Node.js. DB: Supabase (PostgreSQL). AI: OpenAI/Anthropic APIs. Deploy: Vercel + cloud infrastructure.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q"><span class="tag">技术</span>需要有金融背景吗？</div>
+      <div class="faq-a">不强制要求，但有金融兴趣或基础知识会让你上手更快。我们更看重学习能力——能快速理解业务逻辑、能把技术和场景结合起来的人。</div>
+      <div class="faq-a-en">Not required, but an interest in finance helps you ramp up faster. We value learning ability above all — people who can quickly understand the domain and connect tech to real use cases.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q"><span class="tag">发展</span>加入之后能学到什么？</div>
+      <div class="faq-a">你会接触到完整的 AI 产品从 0 到 1 的过程，包括 LLM 工程、金融数据管道、实时系统、增长策略。早期团队的好处是你可以深度参与每一个环节，而不是只做某个螺丝钉。</div>
+      <div class="faq-a-en">You'll work across the full AI product lifecycle: LLM engineering, financial data pipelines, real-time systems, and growth. Early-stage means you go deep on everything, not just one narrow slice.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q"><span class="tag">发展</span>有期权/股权吗？</div>
+      <div class="faq-a">有。我们重视每一位早期成员的贡献，核心岗位会提供有竞争力的期权方案，具体根据岗位和经验面谈。</div>
+      <div class="faq-a-en">Yes. We value early contributors and offer competitive equity for key roles. Details are discussed based on role and experience.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q"><span class="tag">产品</span>ARTi 和竞品有什么不同？</div>
+      <div class="faq-a">大多数金融 AI 工具要么太贵（机构级工具几万/年），要么太浅（简单的资讯聚合）。ARTi 的切入点是：真正深度的分析能力 + 普通用户能用的价格 + 社区互动机制。我们在做一个有护城河的产品，而不是 ChatGPT wrapper。</div>
+      <div class="faq-a-en">Most financial AI tools are either too expensive (institutional tools at $10K+/yr) or too shallow (news aggregators). ARTi's edge: genuine analytical depth + accessible pricing + community mechanics. We're building a moat, not a ChatGPT wrapper.</div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- INTERVIEW -->
+<section id="interview">
+  <div class="section-label">Process · 面试流程</div>
+  <h2>怎么加入我们</h2>
+  <p class="sub">整个流程通常 1-2 周内完成，我们不会让你等太久。</p>
+
+  <div class="interview-steps">
+    <div class="step">
+      <div class="step-num">STEP 01</div>
+      <h3>简历筛选</h3>
+      <p>发简历 + 一段话说明你为什么想加入。我们会在 3 个工作日内回复。</p>
+    </div>
+    <div class="step">
+      <div class="step-num">STEP 02</div>
+      <h3>背景聊天 · 30min</h3>
+      <p>不是正式面试，就是聊聊你的经历、对产品的看法、以及彼此是否 match。</p>
+    </div>
+    <div class="step">
+      <div class="step-num">STEP 03</div>
+      <h3>技术/案例评估</h3>
+      <p>根据岗位不同，可能是一道技术题、一个产品案例分析，或一段代码 review。通常不超过 2 小时。</p>
+    </div>
+    <div class="step">
+      <div class="step-num">STEP 04</div>
+      <h3>终面 + Offer</h3>
+      <p>和核心团队成员深度沟通，确认双向期望，然后就是 offer letter。</p>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:48px">What We Look For · 我们看重什么</div>
+  <div class="traits">
+    <span class="trait hi">📐 第一性原理思维</span>
+    <span class="trait hi">⚡ 极强的执行力</span>
+    <span class="trait hi">🧩 能把复杂问题拆清楚</span>
+    <span class="trait hi">🔁 快速学习迭代</span>
+    <span class="trait">对金融/投资有真实兴趣</span>
+    <span class="trait">能接受模糊性和不确定性</span>
+    <span class="trait">写得了文档也能讲清楚方案</span>
+    <span class="trait">不需要被 push 就能自驱</span>
+    <span class="trait">有自己的观点，也能被 convince</span>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-box">
+  <div class="section-label" style="text-align:center">Ready? · 准备好了？</div>
+  <h2>一起来定义 AI 投研的下一个十年</h2>
+  <p>发简历 + 一段话说明你为什么想加入 ARTi<br/>
+  <em style="font-size:14px;color:rgba(240,240,248,0.3)">Send your resume + a short note on why you want to join ARTi</em></p>
+  <div class="btn-group">
+    <a class="btn btn-primary" href="mailto:hi@artifin.ai">发送简历 / Apply Now →</a>
+    <a class="btn btn-secondary" href="https://www.artifin.ai" target="_blank">了解更多 / Learn More</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 ARTi · <a href="https://www.artifin.ai" style="color:inherit;text-decoration:none">artifin.ai</a> · 机构级投研能力，让判断开始复利</p>
+</footer>
+
+</body>
+</html>
